@@ -490,14 +490,14 @@ const informacionAssets = {
             color: "NON-CUSTOMIZABLE",
             images: "01-02 IMAGES",
             message: "CLICK THE IMAGE TO VIEW IT FULLSCREEN!\nGIF SEQUENCE NOT AVAILABLE."
-        }
+        },
 
         18: {
             file: "CINNAMON WITCH",
             color: "NON-CUSTOMIZABLE",
             images: "01-02 IMAGES",
             message: "CLICK THE IMAGE TO VIEW IT FULLSCREEN!\nGIF SEQUENCE NOT AVAILABLE."
-        }
+        },
 
        19: {
             file: "CORALINE",
