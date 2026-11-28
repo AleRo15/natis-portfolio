@@ -156,7 +156,13 @@ const imagenes = {
         "./assets/edits/setthemes/set-theme12.gif",
         "./assets/edits/setthemes/set-theme13.png",
         "./assets/edits/setthemes/set-theme14.png"
+    ],
+
+    countdowns: [
+        "./assets/countdowns/countdown1.png",
+        "./assets/countdowns/countdown2.gif"
     ]
+
 };
 
 
@@ -610,6 +616,30 @@ const informacionAssets = {
         11: { status: "ARCHIVED", quality: "HIGH", message: "CLICK THE IMAGE TO VIEW IT FULLSCREEN!" },
         12: { status: "ARCHIVED", quality: "HIGH", message: "CLICK THE IMAGE TO VIEW IT FULLSCREEN!" },
         13: { status: "ARCHIVED", quality: "HIGH", message: "CLICK THE IMAGE TO VIEW IT FULLSCREEN!" }
+    },
+
+    /* =====================================================
+       COUNTDOWNS
+    ===================================================== */
+
+    countdowns: {
+
+        0: {
+            file: "COUNTDOWN_001",
+            type: "EVENT COUNTDOWN",
+            event: "Abracadabra",
+            link: "https://abracadabra-countdown.netlify.app",
+            message: "CLICK THE LINK TO VISIT THE COUNTDOWN PROJECT."
+        },
+
+        1: {
+            file: "COUNTDOWN_002",
+            type: "EVENT COUNTDOWN",
+            event: "PROJECT XIII: O chamado da meia-noite",
+            link: "https://project-xiii.netlify.app",
+            message: "CLICK THE LINK TO VISIT THE COUNTDOWN PROJECT."
+        }
+
     }
 
 };
@@ -718,7 +748,8 @@ const nombresCategorias = {
     banners: "BANNERS",
     commthemes: "COMM. THEMES",
     chatthemes: "CHATROOM THEMES",
-    setthemes: "SET THEMES"
+    setthemes: "SET THEMES",
+    countdowns: "COUNTDOWNS"
 
 };
 
@@ -740,7 +771,8 @@ const stageNumbers = {
     banners: "STAGE 05",
     commthemes: "STAGE 06",
     chatthemes: "STAGE 07",
-    setthemes: "STAGE 08"
+    setthemes: "STAGE 08",
+    countdowns: "STAGE 09"
 
 };
 
@@ -1416,6 +1448,28 @@ const modalSequence =
 const modalMessage =
     document.getElementById("modalMessage");
 
+/* =========================================================
+   ELEMENTOS DEL MODAL COUNTDOWNS
+========================================================= */
+
+const modalCountdownInfo =
+    document.getElementById("modalCountdownInfo");
+
+const modalCountdownFile =
+    document.getElementById("modalCountdownFile");
+
+const modalCountdownType =
+    document.getElementById("modalCountdownType");
+
+const modalCountdownEvent =
+    document.getElementById("modalCountdownEvent");
+
+const modalCountdownLink =
+    document.getElementById("modalCountdownLink");
+
+const modalCountdownLinkRow =
+    document.getElementById("modalCountdownLinkRow");
+
 const modalStatus =
     document.getElementById("modalStatus");
 
@@ -1804,7 +1858,6 @@ function actualizarModalElemento(
 
 }
 
-
 /* =========================================================
    ABRIR MODAL
 ========================================================= */
@@ -1852,6 +1905,10 @@ function abrirModal(
         );
 
 
+    const esCountdown =
+        categoria === "countdowns";
+
+
     const nombreAsset =
         `ASSET_${String(index + 1).padStart(3, "0")}`;
 
@@ -1887,6 +1944,14 @@ function abrirModal(
         if (modalDefaultInfo) {
 
             modalDefaultInfo.style.display =
+                "none";
+
+        }
+
+
+        if (modalCountdownInfo) {
+
+            modalCountdownInfo.style.display =
                 "none";
 
         }
@@ -1969,7 +2034,93 @@ function abrirModal(
 
 
     /* =====================================================
-       CATEGORÍA NORMAL
+       COUNTDOWNS
+    ===================================================== */
+
+    else if (esCountdown) {
+
+        if (modalTemplateInfo) {
+
+            modalTemplateInfo.style.display =
+                "none";
+
+        }
+
+
+        if (modalDefaultInfo) {
+
+            modalDefaultInfo.style.display =
+                "none";
+
+        }
+
+
+        if (modalCountdownInfo) {
+
+            modalCountdownInfo.style.display =
+                "";
+
+        }
+
+
+        actualizarModalElemento(
+            modalCountdownFile,
+            datos?.file,
+            nombreAsset
+        );
+
+
+        actualizarModalElemento(
+            modalCountdownType,
+            datos?.type,
+            "EVENT COUNTDOWN"
+        );
+
+
+        actualizarModalElemento(
+            modalCountdownEvent,
+            datos?.event,
+            "—"
+        );
+
+
+        const tieneLink =
+            typeof datos?.link === "string" &&
+            datos.link.trim() !== "";
+
+
+        if (modalCountdownLink) {
+
+            modalCountdownLink.href =
+                tieneLink ? datos.link : "#";
+
+            modalCountdownLink.textContent =
+                tieneLink
+                    ? "OPEN PROJECT ↗"
+                    : "LINK NOT AVAILABLE";
+
+        }
+
+
+        if (modalCountdownLinkRow) {
+
+            modalCountdownLinkRow.style.display =
+                tieneLink ? "" : "none";
+
+        }
+
+
+        actualizarModalElemento(
+            modalMessage,
+            datos?.message,
+            "COUNTDOWN PROJECT SUCCESSFULLY LOADED."
+        );
+
+    }
+
+
+    /* =====================================================
+       CATEGORÍAS NORMALES
     ===================================================== */
 
     else {
@@ -1986,6 +2137,14 @@ function abrirModal(
 
             modalDefaultInfo.style.display =
                 "";
+
+        }
+
+
+        if (modalCountdownInfo) {
+
+            modalCountdownInfo.style.display =
+                "none";
 
         }
 
@@ -2010,10 +2169,13 @@ function abrirModal(
             "ARCHIVED"
         );
 
+
         /* ARCHIVED EN VERDE */
+
         if (modalStatus) {
 
-            modalStatus.style.color = "#00ff66";
+            modalStatus.style.color =
+                "#00ff66";
 
         }
 
