@@ -62,7 +62,9 @@ const imagenes = {
         "./assets/edits/images/themes/theme15.png",
         "./assets/edits/images/themes/theme16.png",
         "./assets/edits/images/themes/theme17.png",
-        "./assets/edits/images/themes/theme18.gif"
+        "./assets/edits/images/themes/theme18.gif",
+        "./assets/edits/images/themes/theme19.png",
+        "./assets/edits/images/themes/theme20.png"
     ],
 
     sepspcs: [
@@ -151,7 +153,9 @@ const imagenes = {
         "./assets/edits/setthemes/set-theme9.png",
         "./assets/edits/setthemes/set-theme10.jpg",
         "./assets/edits/setthemes/set-theme11.png",
-        "./assets/edits/setthemes/set-theme12.gif"
+        "./assets/edits/setthemes/set-theme12.gif",
+        "./assets/edits/setthemes/set-theme13.png",
+        "./assets/edits/setthemes/set-theme14.png"
     ]
 };
 
@@ -490,6 +494,24 @@ const informacionAssets = {
 
     },
 
+       18: {
+            file: "CINNAMON WITCH",
+            color: "NON-CUSTOMIZABLE",
+            images: "01-02 IMAGES",
+            message: "CLICK THE IMAGE TO VIEW IT FULLSCREEN!\nGIF SEQUENCE NOT AVAILABLE."
+        }
+
+    },
+
+       19: {
+            file: "CORALINE",
+            color: "NON-CUSTOMIZABLE",
+            images: "01-02 IMAGES",
+            message: "CLICK THE IMAGE TO VIEW IT FULLSCREEN!\nGIF SEQUENCE NOT AVAILABLE."
+        }
+
+    },
+
 
     sepspcs: {
 
@@ -589,7 +611,9 @@ const informacionAssets = {
         8: { status: "ARCHIVED", quality: "HIGH", message: "CLICK THE IMAGE TO VIEW IT FULLSCREEN!" },
         9: { status: "ARCHIVED", quality: "HIGH", message: "CLICK THE IMAGE TO VIEW IT FULLSCREEN!" },
         10: { status: "ARCHIVED", quality: "HIGH", message: "CLICK THE IMAGE TO VIEW IT FULLSCREEN!" },
-        11: { status: "ARCHIVED", quality: "HIGH", message: "CLICK THE IMAGE TO VIEW IT FULLSCREEN!" }
+        11: { status: "ARCHIVED", quality: "HIGH", message: "CLICK THE IMAGE TO VIEW IT FULLSCREEN!" },
+        12: { status: "ARCHIVED", quality: "HIGH", message: "CLICK THE IMAGE TO VIEW IT FULLSCREEN!" },
+        13: { status: "ARCHIVED", quality: "HIGH", message: "CLICK THE IMAGE TO VIEW IT FULLSCREEN!" }
     }
 
 };
