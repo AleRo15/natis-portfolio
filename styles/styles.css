@@ -2454,3 +2454,29 @@ TOUCH / MOBILE STAGE SELECTION
     }
 
 }
+
+/* =========================================================
+   COUNTDOWNS MODAL LINK
+========================================================= */
+
+.modal-countdown-info a {
+
+    color: var(--cyan);
+
+    font-size: 18px;
+
+    text-decoration: none;
+
+    transition: .2s;
+
+    word-break: break-word;
+
+}
+
+.modal-countdown-info a:hover {
+
+    color: var(--magenta);
+
+    text-decoration: underline;
+
+}
